@@ -1,0 +1,84 @@
+{% if session['role']=='team_member' %}
+    {% include 'teammember_head.html' %}
+{% elif session['role']=='project_manager' %}
+    {% include 'projectmanager_head.html' %}
+{% endif %}
+
+<div class="production-layout">
+    {% if session['role']=='project_manager' %}
+    <div class="production-form-card">
+        <div class="card-title">Create Task</div>
+
+        <form action="/add_task_action" method="post" class="form">
+            <input type="hidden" name="project_id" value="{{ project_id }}">
+
+            <label>Task Name</label>
+            <input type="text" name="task_name" class="form-input" required>
+
+            <label>Description</label>
+            <textarea name="description" class="form-input" required></textarea>
+
+            <label>Assign Team Members</label>
+            <select name="team_member_id" class="form-input" multiple required>
+                {% for member in team_members %}
+                    <option value="{{ member._id }}">
+                        {{ member.first_name }} {{ member.last_name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <input type="submit" value="Create Task" class="form-btn">
+        </form>
+    </div>
+    {% endif %}
+    <div class="big-task-container">
+        <h2 class="task-section-title">Tasks</h2>
+
+        {% for task in tasks %}
+        {% set manager = get_project_manager_name_by_project_manager_id(task['project_manager_id']) %}
+        {% set project = get_project_name_by_project_id(task['project_id']) %}
+        {% set assigned = get_user_details_by_id(task['assigned_to']) %}
+
+        <div class="task-wrapper">
+            <div class="task-card">
+                <h3 class="task-title">{{ task['task_name'] }}</h3>
+
+                <p><b>Description:</b> {{ task['description'] }}</p>
+                <p><b>Assigned To:</b> {{ assigned['name'] }}</p>
+                <p><b>Manager:</b> {{ manager['name'] }}</p>
+                <p><b>Project:</b> {{ project['project_name'] }}</p>
+                <p><b>Created:</b> {{ task['created_at'] }}</p>
+                <p><b>Status:</b> {{ task['status'] }}</p>
+
+                {% if session['role'] == 'team_member' %}
+                    {% if task['status'] == 'Assigned' %}
+                        <a href="/update_task_status?task_id={{ task['_id'] }}&status=Started" class="status-btn green">Start Task</a>
+                    {% elif task['status'] == 'Started' %}
+                        <a href="/update_task_status?task_id={{ task['_id'] }}&status=In-progress" class="status-btn orange">In Progress</a>
+                    {% elif task['status'] == 'In-progress' %}
+                        <a href="/update_task_status?task_id={{ task['_id'] }}&status=Completed" class="status-btn blue">Mark as Completed</a>
+                    {% endif %}
+                {% endif %}
+                {% if session['role'] == 'project_manager' and task['status'] == 'Completed' %}
+                <a href="/edit_task?task_id={{ task['_id'] }}" class="status-btn blue">Edit Task</a>
+            {% endif %}
+            </div>
+            <div class="team-card1">
+                <h3>Team Members</h3>
+
+                {% for member in project['team_members'] %}
+                    {% set user = get_user_details_by_id(member['team_member_id']) %}
+                    <div class="member-box1">
+                        <h4>{{ user.name }}</h4>
+                        <p>{{ user.phone }}</p>
+                    </div>
+                {% endfor %}
+                <hr>
+                <a href="discussions?task_id={{task['_id']}}" class="status-btn blue">Discussions</a>
+            </div>
+
+
+        </div>
+       {% endfor %}
+    </div>
+</div>

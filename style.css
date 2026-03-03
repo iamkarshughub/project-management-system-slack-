@@ -1,0 +1,633 @@
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f7ff;
+    margin: 0;
+    padding: 0;
+    color: #2c2c54;
+    line-height: 1.6;
+}
+h1, h2, h3, h4, h5 {
+    color: #white;
+    margin: 0 0 12px;
+}
+nav {
+  background-color: #6c63ff;
+  padding: 15px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  position: relative;
+  padding: 6px 0;
+  transition: all 0.3s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background-color: #fff;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a:hover {
+  color: #e1e1ff;
+  transform: translateY(-2px);
+}
+.nav-left {
+    position: absolute;
+    left: 30px;                /* stays at left side */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    height: 45px;
+    width: 45px;
+    object-fit: contain;
+}
+
+.logo-title {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.container {
+    padding: 25px 40px;
+}
+
+.h1 {
+    text-align: left;
+    margin: 40px 30px;
+    font-size: 26px;
+    color: #4834d4;
+    border-left: 5px solid #6c63ff;
+    padding-left: 12px;
+}
+
+.status-verified {
+    color: #0984e3;
+    font-weight: bold;
+}
+
+.status-unverified {
+    color: #d63031;
+    font-weight: bold;
+}
+
+.verify-btn,
+.unverify-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.verify-btn {
+    background-color: #74b9ff;
+    box-shadow: 0 3px 6px rgba(116, 185, 255, 0.3);
+}
+.verify-btn:hover {
+    background-color: #0984e3;
+    transform: scale(1.05);
+}
+
+.unverify-btn {
+    background-color: #fab1a0; /* peachy tone */
+    box-shadow: 0 3px 6px rgba(250, 177, 160, 0.3);
+}
+.unverify-btn:hover {
+    background-color: #e17055;
+    transform: scale(1.05);
+}
+.home-img{
+    background-image: url("https://media.istockphoto.com/id/844535862/photo/manager-touching-ar-screen-interface-project-management-icons-scheduling-budgeting.jpg?s=612x612&w=0&k=20&c=G1CQGbtYgvVyGyQurpzrEYQeRj4NClWK_KG5rPOYkl0=");
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-position:center;
+    height:100vh;
+    width:100%;
+    position:center;
+    overflow:hidden;
+}
+.home-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff; /* pure white */
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.6); /* adds contrast for visibility */
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.admin-img{
+    background-image: url("https://www.shutterstock.com/image-photo/businessman-technology-digital-interface-word-260nw-2479652715.jpg");
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-position:center;
+    height:100vh;
+    width:100%;
+    position:center;
+    overflow:hidden;
+}
+.projectmanager-img{
+    background-image: url("https://media.istockphoto.com/id/1830042746/photo/document-management-system-dms-with-arrange-folder-and-files-icons-man-setup-storage-backup.jpg?s=612x612&w=0&k=20&c=t8oAAO16j6fMhleAYJEXm5pSXFIDZrEG6sYJkv_Sdos=");
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-position:center;
+    height:100vh;
+    width:100%;
+    position:center;
+    overflow:hidden;
+}
+.teammember-img{
+    background-image: url("https://st4.depositphotos.com/2673929/21120/i/450/depositphotos_211204344-stock-photo-diverse-business-team-members-working.jpg");
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-position:center;
+    height:100vh;
+    width:100%;
+    position:center;
+    overflow:hidden;
+}
+
+.admin-login-bg{
+  background-image: url("https://media.istockphoto.com/id/1977175388/photo/cyber-security-and-security-password-login-online-concept-hands-typing-and-entering-username.webp?a=1&b=1&s=612x612&w=0&k=20&c=-68KA4gBhSOrJM1buIaRvavu3expCXnCmvOdqy30JUQ=");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.projectmanager-login-bg{
+  background-image: url("https://www.shutterstock.com/image-photo/project-manager-working-on-laptop-260nw-2175846471.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.teammember-login-bg{
+  background-image: url("https://images.all-free-download.com/images/graphiclarge/business_analysis_and_communication_contemporary_marketing_and_software_for_development_infographic_for_web_banner_working_on_investments_illustration_cartoon_vector_6844766.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-title {
+  text-align: center;
+  margin-top: 40px;
+  color: #1e2a47;
+  font-size: 28px;
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 60px;
+}
+
+.projects-card {
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 320px;
+  padding: 25px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.projects-card h3 {
+  color: #1e2a47;
+  margin-bottom: 10px;
+}
+
+.projects-card p {
+  color: #555;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.btn-card {
+  background-color: #1e2a47;
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-card:hover {
+  background-color: #324b7a;
+}
+
+.add-project-top {
+    width: 100%;
+    text-align: right;
+    padding: 20px 40px;
+}
+
+.btn-add-project {
+    background: #4a6cf7;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.main-container {
+    padding: 20px 40px;
+}
+
+.outer-card {
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.layout-two-columns {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.left-big-card {
+    width: 68%;
+    background: #f9f9ff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.two-small-cards {
+    display: flex;
+    gap: 20px;
+}
+
+.small-card {
+    flex: 1;
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.member-box1 {
+    background: #f5f7ff;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.right-action-card {
+    width: 28%;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.actions-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #4a6cf7;
+    color: white;
+}
+
+.btn-secondary {
+    background: #dfe3ff;
+    color: #333;
+}
+.add-project-btn {
+ background: #4a6cf7;
+   color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+.add-project-btn:hover {
+  background-color: #b52a36;
+}
+.production-layout{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+  width: 95%;
+  margin: 40px auto;
+}
+.production-form-card{
+  flex: 1;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  max-width: 420px;
+}
+
+.card-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+}
+
+.form-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #6c63ff;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.big-task-container {
+    width: 65%;
+    padding: 20px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.task-section-title {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.task-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    margin-bottom: 30px;
+    flex-wrap: nowrap;
+}
+
+.task-card,
+.team-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0px 4px 14px rgba(0,0,0,0.1);
+}
+
+.task-card {
+    width: 48%;
+    text-align: left;
+}
+
+.team-card1 {
+    width: 48%;
+    text-align: center;
+}
+
+.status-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: #fff;
+    margin-top: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.status-btn.green { background: #28a745; }
+.status-btn.orange { background: #ff9800; }
+.status-btn.blue { background: #2196f3; }
+
+.team-members-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.team-member-card {
+    width: 48%;
+    background: #f3efff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 2px 10px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.team-member-card h5 {
+    margin: 0;
+    font-size: 18px;
+    color: #6c63ff;
+}
+
+.team-member-card p {
+    margin: 5px 0 0;
+    color: #333;
+}
+/* Fix heading color */
+
+
+/* Make Team Members card wider */
+.two-small-cards {
+    display: flex;
+    gap: 20px;
+}
+
+.two-small-cards .small-card:first-child {
+    flex: 0.8;   /* Project details small */
+}
+
+.two-small-cards .small-card:last-child {
+    flex: 1.2;   /* Team members bigger */
+}
+/* Fix team members card size */
+.team-members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* Team member card styling */
+.team-member-card {
+    background: #f3efff;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+/* Team member name color fix */
+.team-member-card h5 {
+    color: #222 !important;
+    font-weight: 600;
+}
+.team-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* center children horizontally */
+  justify-content: flex-start;
+  padding-top: 10px;     /* keep some top spacing under the title */
+}
+
+/* Center the "Team Members" title */
+.team-card h3 {
+  text-align: center;
+  margin-bottom: 18px;
+  color: #6c63ff;        /* keep heading violet */
+}
+
+/* Make the grid center items — single item will be centered */
+.team-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  width: 100%;
+  justify-items: center; /* center items inside each grid cell */
+}
+
+/* Center content inside each member card */
+.team-member-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 320px;
+  max-width: 90%;
+  background: #f3efff;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.team-member-card h5 {
+  color: #222;
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.team-member-card p {
+  margin: 0;
+  color: #333;
+  text-align: center;
+  font-size: 15px;
+}
+.view-btn {
+  display: inline-block;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  margin-top: 12px;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.view-btn:hover {
+  background-color: #0056b3;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center; /* centers the card */
+    align-items: center;
+}
+.right-action-card {
+    width: 250px;           /* Give proper card width */
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* Centers horizontally */
+    justify-content: center;
+    padding: 20px;
+}
+
+.actions-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;   /* Centers button */
+    margin-top: 20px;
+}
+
+
+
+
+
+
+
+
+

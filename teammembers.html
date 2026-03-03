@@ -1,0 +1,40 @@
+{% include 'admin_head.html' %}
+<div class="manager-table-card">
+    <div class="text-center">View Team Members</div>
+     <div class="table-wrapper">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Password</th>
+                <th>City</th>
+                <th>Zip Code</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for teammember in teammembers %}
+                <tr>
+                    <td>{{ teammember['first_name'] }}</td>
+                    <td>{{ teammember['last_name'] }}</td>
+                    <td>{{ teammember['email'] }}</td>
+                    <td>{{ teammember['phone'] }}</td>
+                    <td>{{ teammember['password'] }}</td>
+                    <td>{{ teammember['city'] }}</td>
+                    <td>{{ teammember['zipcode'] }}</td>
+                    <td>{{ teammember['status'] }}</td>
+                    {% if teammember['status'] == "UNVERIFIED" %}
+                        <td><a href="/teamemember_status?team_member_id={{ teammember['_id'] }}&status=UNVERIFIED" class="verify-btn">VERIFY</a></td>
+                    {% else %}
+                        <td><a href="/teamemember_status?team_member_id={{ teammember['_id'] }}&status=VERIFIED" class="unverify-btn">UN-VERIFY</a></td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+

@@ -1,0 +1,165 @@
+{% if session['role']=='team_member' %}
+    {% include 'teammember_head.html' %}
+{% elif session['role']=='project_manager' %}
+    {% include 'projectmanager_head.html' %}
+{% endif %}
+
+<style>
+.layout {
+    display: flex;
+    gap: 20px;
+}
+
+.left-card {
+    width: 40%;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.right-card {
+    width: 60%;
+    background: #f8f8f8;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.chat-box {
+    background: #fff;
+    height: 350px;
+    overflow-y: auto;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.chat-msg {
+    background: #e8f5e9;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    width: fit-content;
+    max-width: 80%;
+}
+
+.chat-header {
+    font-weight: bold;
+}
+
+.chat-date {
+    color: #888;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-text {
+    padding: 10px;
+    flex: 1;
+}
+
+.chat-btn {
+    padding: 10px 20px;
+    background: #2196F3;
+    color: white;
+    border-radius: 8px;
+}
+
+.chat-file {
+    padding: 8px;
+}
+</style>
+
+
+
+
+<div class="layout">
+
+    <!-- LEFT SIDE (Add Discussion Form) -->
+    <div class="left-card">
+        <div class="card-title">Add Discussion</div>
+
+        <form action="/add_discussion_action" method="post" class="form">
+            <input type="hidden" name="task_id" value="{{ task_id }}">
+
+            <label>Title</label>
+            <input type="text" name="title" placeholder="Enter Title" class="form-input" required>
+
+            <label>Discussion</label>
+            <textarea name="discussion" placeholder="Enter...." class="form-input" required></textarea>
+
+            <input type="submit" value="Add" class="form-btn">
+        </form>
+    </div>
+
+
+
+    <!-- RIGHT SIDE (Details + Messages) -->
+    <!-- RIGHT SIDE (ALL DISCUSSIONS + Messages) -->
+<div class="right-card">
+
+    {% if discussions %}
+        {% for d in discussions %}
+
+            <h2>{{ d.title }}</h2>
+            <p>{{ d.discussion }}</p>
+            <hr>
+
+            <!-- CHAT BOX -->
+            <div class="chat-box">
+                {% for s in d.slacks %}
+
+
+                    <div class="chat-msg">
+                        <div>
+                            {% if 'team_member_id' in s%}
+                                  {% set team_member = get_team_member_by_id(s['team_member_id']) %}
+                            <span class="chat-header">{{ team_member.first_name }}</span>
+                            {% endif%}
+                             {% if 'project_manager_id' in s%}
+                                  {% set manager = get_manager_by_id(s['project_manager_id']) %}
+                            <span class="chat-header">{{ manager.name }}</span>
+                            {% endif%}
+                            {% if 'date' in s%}
+                             {% set datetime = get_time_format(s.date)%}
+                            <span class="chat-date">{{ datetime.strftime("%Y-%m-%d %I:%M %p") }}</span>
+                            {% endif%}
+                        </div>
+
+                        <p style="margin-top:5px;">{{ s.message }}</p>
+
+                        {% if s.upload_files %}
+                            <a href="{{ s.upload_files }}" target="_blank">📎 File</a>
+                        {% endif %}
+                    </div>
+
+                {% endfor %}
+            </div>
+
+            <!-- ADD SLACK MESSAGE -->
+            <form action="/add_slack_message" method="post" enctype="multipart/form-data" class="chat-input">
+                <input type="hidden" name="discussion_id" value="{{ d._id }}">
+                <input type="hidden" name="task_id" value="{{ task_id }}">
+
+                <input type="text" name="message" class="chat-text" placeholder="Type message..." required>
+                <input type="file" name="file" class="chat-file">
+
+                <button type="submit" class="chat-btn">Send</button>
+            </form>
+
+            <hr style="margin: 25px 0; border-top: 2px solid #ddd;">
+
+        {% endfor %}
+
+    {% else %}
+        <p>No discussions added yet.</p>
+    {% endif %}
+
+</div>
+
+
+</div>

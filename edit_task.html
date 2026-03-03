@@ -1,0 +1,20 @@
+{% include 'projectmanager_head.html' %}
+
+<div class="production-layout">
+    <div class="production-form-card">
+        <h2 class="card-title">Edit Task</h2>
+
+        <form action="/update_task_action" method="post" class="form">
+
+            <input type="hidden" name="task_id" value="{{ task['_id'] }}">
+
+            <label>Task Name</label>
+            <input type="text" name="task_name" class="form-input" value="{{ task['task_name'] }}" required>
+
+            <label>Description</label>
+            <textarea name="description" class="form-input" required>{{ task['description'] }}</textarea>
+
+            <input type="submit" value="Update Task" class="form-btn">
+        </form>
+    </div>
+</div>

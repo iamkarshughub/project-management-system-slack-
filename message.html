@@ -1,0 +1,12 @@
+{%if session['role']=='team_member' %}
+    {% include 'teammember_head.html' %}
+{% elif session['role']=='project_manager' %}
+    {% include 'projectmanager_head.html' %}
+{% elif session['role'] == 'admin' %}
+    {% include 'admin_head.html' %}
+{% else%}
+{% include 'head.html' %}
+{% endif %}
+ <div class="home-text">
+<h1>{{message}}</h1>
+ </div>

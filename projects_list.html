@@ -1,0 +1,77 @@
+{% if session['role']=='team_member' %}
+    {% include 'teammember_head.html' %}
+{% elif session['role']=='project_manager' %}
+    {% include 'projectmanager_head.html' %}
+{% endif %}
+
+{% if session['role']=='project_manager' %}
+ <div class="project-header">
+    <h2 class="card-title">Projects List</h2>
+    <a href="/add_project" class="add-project-btn">Add Project</a>
+  </div>
+{% endif %}
+
+<div class="main-container">
+
+  {% for project in projects %}
+
+    <div class="outer-card">
+
+        <div class="layout-two-columns">
+            <div class="left-big-card">
+
+                <div class="two-small-cards">
+
+                    <div class="small-card">
+                        <h3>Project Details</h3>
+
+                        <p><b>Project:</b> {{ project['project_name'] }}</p>
+                        <p><b>Created:</b> {{ project['created_at'] }}</p>
+                        <p><b>Description:</b> {{ project['description'] }}</p>
+                        <p><b>Start:</b> {{ project['start_date'] }}</p>
+                        <p><b>Deadline:</b> {{ project['deadline'] }}</p>
+                        <p><b>Timeline:</b> {{ project['timeline'] }} days</p>
+                        <p><b>Budget:</b> ${{ project['budget'] }}</p>
+
+                        {% set manager = get_project_manager_name_by_project_manager_id(project['project_manager_id']) %}
+                        <p><b>Manager:</b> {{ manager['name'] }}</p>
+                          {% if session['role'] == 'project_manager' %}
+    <a href="/edit_projects_list?project_id={{ project['_id'] }}" class="view-btn">Edit</a>
+  {% endif %}
+                    </div>
+                    <div class="small-card ">
+                        <h3>Team Members</h3>
+                        <div class="team-members-grid">
+                            {% for member in project['team_members'] %}
+                                {% set user = get_user_details_by_id(member['team_member_id']) %}
+                                <div class="team-member-card">
+                                    <h5>{{ user['name'] }}</h5>
+                                    <p>{{ user['phone'] }}</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="right-action-card">
+
+                <h3>Actions</h3>
+
+                <div class="actions-row">
+
+                    <a href="/add_task?project_id={{ project['_id'] }}">
+                        <button class="view-btn">TASK</button>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+  {% endfor %}
+</div>

@@ -1,0 +1,33 @@
+{% if session['role']=='team_member' %}
+    {% include 'teammember_head.html' %}
+{% elif session['role']=='project_manager' %}
+    {% include 'projectmanager_head.html' %}
+{% endif %}
+<div class="card w-30 m-auto mt-30 p-20">
+<div class="card-title">Edit Projects</div>
+<form action="/update_projects_list_action" method="POST" class="form">
+
+    <input type="hidden" name="project_id" value="{{ project['_id'] }}">
+
+    <label>Project Name</label>
+    <input type="text" name="project_name" value="{{ project['project_name'] }}" class="form-input" required>
+
+    <label>Description</label>
+    <textarea name="description" class="form-input" required>{{ project['description'] }}</textarea>
+
+    <label>Start Date</label>
+    <input type="date" name="start_date" class="form-input" value="{{ project['start_date'] }}" required>
+
+    <label>End Date</label>
+    <input type="date" name="end_date" class="form-input" value="{{ project['end_date'] }}" required>
+
+    <label>Status</label>
+    <select name="status" class="form-input" required>
+        <option value="Not Started" {% if project['status']=='Not Started' %}selected{% endif %}>Not Started</option>
+        <option value="In Progress" {% if project['status']=='In Progress' %}selected{% endif %}>In Progress</option>
+        <option value="Completed" {% if project['status']=='Completed' %}selected{% endif %}>Completed</option>
+    </select>
+
+    <button type="submit" class="form-btn">Update Project</button>
+</form>
+</div>

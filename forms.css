@@ -1,0 +1,136 @@
+.card {
+  max-width: 400px;
+  margin: 80px auto;
+  background: #f8f7ff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.2); /* soft violet shadow */
+}
+
+.card-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #5b54d8; /* medium violet-blue */
+}
+
+/* ---------- Form Inputs ---------- */
+.form-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #c9c5ff;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-bottom: 20px;
+  background-color: #ffffff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 6px rgba(108, 99, 255, 0.4);
+  outline: none;
+}
+
+/* ---------- Form Button ---------- */
+.form-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: #6c63ff;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.form-btn:hover {
+  background-color: #5850d4; /* slightly darker violet */
+  transform: scale(1.03);
+}
+
+/* ---------- Register Link ---------- */
+.register-link {
+  display: block;
+  margin-top: 15px;
+  text-align: center;
+  color: #5b54d8;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.register-link:hover {
+  color: #4038b4;
+}
+
+/* ---------- Manager Layout ---------- */
+.manager-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+  width: 95%;
+  margin: 40px auto;
+}
+
+/* ---------- Manager Cards ---------- */
+.manager-form-card,
+.manager-table-card {
+  background: #f8f7ff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.2);
+}
+
+.manager-form-card {
+  flex: 1;
+  max-width: 420px;
+}
+
+.manager-table-card {
+  flex: 1.5;
+}
+
+.text-center {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #5b54d8;
+  margin-bottom: 20px;
+}
+
+/* ---------- Table ---------- */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fcfbff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  border: 1px solid #dcd9ff;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.table th {
+  background-color: #e9e6ff;
+  color: #4a44c0;
+  font-weight: 600;
+}
+
+.center {
+  text-align: center;
+}

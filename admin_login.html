@@ -1,0 +1,19 @@
+{% include 'head.html' %}
+<div class="admin-login-bg">
+<div class="card w-30 m-auto mt-30 p-20">
+<div class="card-title">Admin Login Here</div>
+    <form action="/admin_login_action" method="post" class="form">
+        <div class="mt-20">
+            <label for="username">Username</label>
+            <input type="text" name="username" id="username" class="form-input" placeholder="Enter Username" required>
+        </div>
+        <div class="mt-20">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" class="form-input" placeholder="Enter Password" required>
+        </div>
+        <div class="mt-20">
+            <input type="submit" value="login" class="form-btn">
+        </div>
+    </form>
+</div>
+</div>

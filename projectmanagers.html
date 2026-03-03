@@ -1,0 +1,40 @@
+{% include 'admin_head.html' %}
+<div class="manager-table-card">
+    <div class="text-center">View Project Managers</div>
+     <div class="table-wrapper">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>State</th>
+                <th>City</th>
+                <th>Zip Code</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for manager in projectmanagers %}
+                <tr>
+                    <td>{{ manager['name'] }}</td>
+                    <td>{{ manager['email'] }}</td>
+                    <td>{{ manager['phone'] }}</td>
+                    <td>{{ manager['state'] }}</td>
+                    <td>{{ manager['city'] }}</td>
+                    <td>{{ manager['zipcode'] }}</td>
+                    <td>{{ manager['status'] }}</td>
+                    {% if manager['status'] == "UNVERIFIED" %}
+                        <td><a href="/projectmanager_status?project_manager_id={{ manager['_id'] }}&status=UNVERIFIED" class="verify-btn">VERIFY</a></td>
+                    {% else %}
+                        <td><a href="/projectmanager_status?project_manager_id={{ manager['_id'] }}&status=VERIFIED" class="unverify-btn">UN-VERIFY</a></td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+     </div>
+</div>
+
+
